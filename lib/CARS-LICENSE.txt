@@ -1,0 +1,112 @@
+CAR MODELS (lib/cars.js)
+
+The car bodies and their textures come from Speed Dreams 2.3.0, an open racing simulation.
+Originals: https://sourceforge.net/projects/speed-dreams/files/2.3.0/
+
+lib/cars.js is a modified version, made for Apex Outlaws: meshes converted and merged, driver
+figures and badges removed, textures resized and split into a paint mask and a detail layer.
+
+Except for the Deckard Conejo, which its author allows anyone to modify in any way, these models
+are under the Free Art License 1.3, and so is lib/cars.js. You can copy, share and change it under
+the same licence: https://artlibre.org/licence/lal/en/
+
+Original credits, copied from each model's readme:
+
+== sc-spirit-300 ==
+Sports car model SC Lynx 220 (Lotus M250 Prototype)
+--
+sd2-accc +es 0 sc-spirit-300-src.ac sc-spirit-300.acc
+
+Copyright 2007 Olaf Sassnick
+Copyright 2007 Andrew Sumner (Driver model, polycount reduction, setup changes)
+Copyright 2008 Eckhard M. Jaeger (Reworked texture and various optimizations)
+Copyright 2011 Eckhard M. Jaeger (Reworked texture and improved mapping)
+
+Copyleft: this work of art is free, you can redistribute
+it and/or modify it according to terms of the Free Art license.
+You will find a specimen of this license on the site
+Copyleft Attitude http://artlibre.org as well as on other sites. 
+
+Thanks to all developers of Torcs.
+
+== sc-kanagawa-z35gts ==
+Sports car model Kanagawa Z35 (Nissan 350z)
+--
+Made by William Brun, License: CC-BY
+Rebuild in lowpoly and adaption to Speed-Dreams: W-E-C.
+Copyright 2012 Eckhard M. Jäger (texture and mesh improvements)
+
+Copyleft: this work of art is free, you can redistribute
+it and/or modify it according to terms of the Free Art license.
+You will find a specimen of this license on the site
+Copyleft Attitude http://artlibre.org as well as on other sites.
+
+== sc-deckard-conejo ==
+Muscle car model Deckard Conejo RR (2010 Chevrolet Camaro SS)
+--
+Modeled by Tom_D3 Feb 2015
+
+Feel free to modify in any way
+
+== sc-boxer-96 ==
+Sports car model SC Boxer 96 (Porsche 911/ 996)
+--
+Copyright 2002 Eric Espie, Jean-Christophe Durieu
+Copyright 2005 Olaf Sassnick, Bernhard Wymann
+Copyright 2007 Bernhard Wymann (totally reworked, renamed, based on old model)
+Copyright 2009 Jean-Philippe Meuret (Fully reworked sound)
+Copyright 2011 W.E.C (Fully reworked 3D model)
+Copyright 2011 Eckhard M. Jäger (mapping and textures)
+Copyright 2012 Eckhard M. Jäger (texture and mesh improvements)
+
+Copyleft: this work of art is free, you can redistribute
+it and/or modify it according to terms of the Free Art license.
+You will find a specimen of this license on the site
+Copyleft Attitude http://artlibre.org as well as on other sites.
+
+== sc-cavallo-360 ==
+Supercar Cavallo 360 model
+--
+Copyright © 2002 Eric Espie, Jean-Christophe Durieu
+Copyright © 2006 Bernhard Wymann
+Reused parts from porsche-gt3-rs Copyright © 2005 Olaf Saßnick, Bernhard Wymann
+New driver & setup altered for production class, Andrew Sumner 2007.
+Reworked texture and various optimizations Eckhard M. Jäger 2008/ 2010
+Copyright 2011 W.E.C (Reworked 3D model)
+Copyright 2012 Eckhard M. Jäger (texture and mesh improvements)
+copyright 2021 Chad Phillips (interior updates)
+
+Copyleft: this work of art is free, you can redistribute
+it and/or modify it according to terms of the Free Art license.
+You will find a specimen of this license on the site
+Copyleft Attitude http://artlibre.org as well as on other sites.
+
+== sc-kongei-kk8s ==
+Sports car model Kongei KK8S (Koenigsegg CC8S)
+--
+Original Model Author: Alex P (ANP), License: CC-BY
+Rebuild in lowpoly and adaption to TORCS: rick_82
+Copyright 2012 Eckhard M. Jäger (texture and mesh improvements, Speed Dreams adaption)
+
+Copyleft: this work of art is free, you can redistribute
+it and/or modify it according to terms of the Free Art license.
+You will find a specimen of this license on the site
+Copyleft Attitude http://artlibre.org as well as on other sites.
+
+== sc-murasama-nsx ==
+Sports car model SC Murasama NSX (Acura/ Honda NSX 1991)
+--
+sd2-accc +es 0 sc-murasama-nsx.ac sc-murasama-nsx.acc
+
+Copyright 2000  ViPeR (viper@mttestdriver.com)
+Copyright 2002 Jean-Christophe Durieu
+Copyright 2006 Andrew Sumner, Model and Texture substantially reworked
+Copyright 2009 Jean-Philippe Meuret, fully reworked sound
+Copyright 2009/11 Eckhard M. Jäger, reworked textures & improved mapping
+Copyright 2012/13 W-E-C, Eckhard M. Jäger, reworked model, textures and improved mapping
+
+Copyleft: this work of art is free, you can redistribute
+it and/or modify it according to terms of the Free Art license.
+You will find a specimen of this license on the site
+Copyleft Attitude http://artlibre.org as well as on other sites.
+

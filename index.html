@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Apex Outlaws</title>
+<meta name="claude:search" content="Apex Outlaws is a 3D arcade street racing game, in the spirit of Need for Speed. Drive six cars across a rainy night city, a sunset coast road, a mountain pass and a desert highway. Career with boss duels, knockout, drift, time attack and police pursuit events, plus a garage with paint, neon and upgrades. Asphalt grey and road-paint yellow look.">
+<meta name="viewport" content="width=device-width, initial-scale=1, user-scalable=no">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,500;0,600;0,700;1,700;1,800&display=swap">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<canvas id="view" aria-label="Game view"></canvas>
+
+<div id="hud" hidden>
+  <div id="pos"><b id="posN">1</b><span id="posOf">/6</span></div>
+  <div id="lap"></div>
+  <ol id="board"></ol>
+  <div id="goal"></div>
+  <div id="meters"></div>
+  <div id="toast" role="status"></div>
+  <div id="big"></div>
+  <canvas id="map" width="380" height="380"></canvas>
+  <canvas id="tach" width="560" height="460"></canvas>
+  <button id="pauseBtn" aria-label="Pause">II</button>
+  <div id="touch" hidden>
+    <button data-k="left" aria-label="Steer left">&#9664;</button><button data-k="right" aria-label="Steer right">&#9654;</button>
+    <button data-k="brk">Brake</button><button data-k="hand">Drift</button><button data-k="nitro">Nitro</button>
+  </div>
+</div>
+
+<main id="menu">
+  <section id="home">
+    <h1>Apex Outlaws</h1>
+    <p>Four roads, four names at the top of the list. Take them one at a time.</p>
+    <nav>
+      <button data-go="career">Career</button>
+      <button data-go="quick">Quick race</button>
+      <button data-go="garage">Garage</button>
+      <button data-go="settings">Settings and controls</button>
+    </nav>
+  </section>
+  <section id="career" hidden></section>
+  <section id="quick" hidden></section>
+  <section id="garage" hidden></section>
+  <section id="settings" hidden></section>
+</main>
+
+<div id="over" hidden></div>
+<div id="load"><b>Apex Outlaws</b><span id="loadMsg">Warming the tyres</span></div>
+
+<script src="lib/three.global.js"></script>
+<script src="lib/assets.js"></script>
+<script src="lib/cars.js"></script>
+<script src="lib/photos.js"></script>
+<script src="js/util.js"></script>
+<script src="js/data.js"></script>
+<script src="js/materials.js"></script>
+<script src="js/track.js"></script>
+<script src="js/cars.js"></script>
+<script src="js/world.js"></script>
+<script src="js/sim.js"></script>
+<script src="js/fx.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/hud.js"></script>
+<script src="js/race.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
