@@ -2,7 +2,7 @@
 
 ## Apex Outlaws
 
-**[Play Apex Outlaws](https://claude.ai/artifact/AEHkhC8F5Zcq63iRNatUVq)**
+**[Play Apex Outlaws](https://nullquartz.github.io/vibecoded-slop/)**
 
 A 3D arcade street racer for the browser, in the spirit of Need for Speed. Open `index.html` in a desktop browser with WebGL 2. There is no build step and no server.
 
