@@ -94,8 +94,8 @@
     },
     settings() {
       const s = save.settings, yn = [[1, 'On'], [0, 'Off']], b = v => v ? 1 : 0;
-      $('settings').innerHTML = top('Settings') + seg('Graphics', [[0, 'Low'], [1, 'Medium'], [2, 'High']], s.quality) + seg('Steering help', yn, b(s.assist)) + seg('Motion blur', yn, b(s.blur)) + seg('Camera shake', yn, b(s.shake)) + seg('Speed in', [['kmh', 'km/h'], ['mph', 'mph']], s.units) + `<label class="field"><span>Effects volume</span><input id="vSfx" type="range" min="0" max="1" step=".05" value="${s.sfx}"></label><label class="field"><span>Music volume</span><input id="vMus" type="range" min="0" max="1" step=".05" value="${s.music}"></label>
-        <h3>Controls</h3><dl class="keys"><dt>W A S D or arrows</dt><dd>Drive</dd><dt>Space</dt><dd>Handbrake. Tap it in a corner to start a drift</dd><dt>Shift or N</dt><dd>Nitro. Refills from drifts, jumps, near misses and slipstream</dd><dt>C</dt><dd>Change camera</dd><dt>B</dt><dd>Look back</dd><dt>R</dt><dd>Reset to the road</dd><dt>Esc or P</dt><dd>Pause</dd><dt>Gamepad</dt><dd>Triggers drive, A drifts, X nitro, Y resets</dd></dl><button data-act="wipe">Erase career</button>`;
+      $('settings').innerHTML = top('Settings') + seg('Graphics', [[0, 'Low'], [1, 'Medium'], [2, 'High']], s.quality) + seg('Driving help', yn, b(s.assist)) + seg('Motion blur', yn, b(s.blur)) + seg('Camera shake', yn, b(s.shake)) + seg('Speed in', [['kmh', 'km/h'], ['mph', 'mph']], s.units) + `<label class="field"><span>Effects volume</span><input id="vSfx" type="range" min="0" max="1" step=".05" value="${s.sfx}"></label><label class="field"><span>Music volume</span><input id="vMus" type="range" min="0" max="1" step=".05" value="${s.music}"></label>
+        <h3>Controls</h3><dl class="keys"><dt>W A S D or arrows</dt><dd>Drive</dd><dt>Space</dt><dd>Handbrake. Tap it in a corner to start a drift</dd><dt>Shift or N</dt><dd>Nitro. Refills from drifts, jumps and slipstream</dd><dt>C</dt><dd>Change camera</dd><dt>B</dt><dd>Look back</dd><dt>R</dt><dd>Reset to the road</dd><dt>Esc or P</dt><dd>Pause</dd><dt>Gamepad</dt><dd>Triggers drive, A drifts, X nitro, Y resets</dd></dl><button data-act="wipe">Erase career</button>`;
       $('vSfx').oninput = e => { s.sfx = +e.target.value; settle(); }; $('vMus').oninput = e => { s.music = +e.target.value; settle(); };
     },
   };
@@ -106,7 +106,7 @@
     if (d.ev) return startRace(allEv.find(x => x.id === d.ev));
     if (d.set) {
       const v = d.v, s = save.settings; const f = { Road: () => quick.track = v, Direction: () => quick.rev = +v, Event: () => quick.type = v, Laps: () => quick.laps = +v, Rivals: () => quick.level = +v, Police: () => quick.cops = +v, Car: () => quick.car = v,
-        Graphics: () => { s.quality = +v; resScale = 1; garage.close(); resize(); garage.open(); }, 'Steering help': () => s.assist = !!+v, 'Motion blur': () => s.blur = !!+v, 'Camera shake': () => s.shake = !!+v, 'Speed in': () => s.units = v }[d.set]; f(); settle(); return redo();
+        Graphics: () => { s.quality = +v; resScale = 1; garage.close(); resize(); garage.open(); }, 'Driving help': () => s.assist = !!+v, 'Motion blur': () => s.blur = !!+v, 'Camera shake': () => s.shake = !!+v, 'Speed in': () => s.units = v }[d.set]; f(); settle(); return redo();
     }
     if (d.car) { look = d.car; return redo(); }
     if (d.look) { save.owned[look][d.look] = d.v; store(); return redo(); }
@@ -120,7 +120,7 @@
   // --- running an event --------------------------------------------------------------------
   function startQuick() {
     const q = quick, id = q.car || save.car, ty = q.type, i = AO.CAR_ORDER.indexOf(id), near = [id, AO.CAR_ORDER[Math.max(0, i - 1)], AO.CAR_ORDER[Math.min(5, i + 1)]];
-    const goals = { time: { docks: [72, 80, 92], coast: [66, 73, 85], pass: [80, 89, 102], mesa: [65, 72, 84] }[q.track], drift: [12000, 7000, 3500] }[ty];
+    const goals = { time: { docks: [62, 70, 82], coast: [58, 65, 76], pass: [69, 78, 90], mesa: [61, 68, 80] }[q.track], drift: [12000, 7000, 3500] }[ty];
     startRace({ type: ty, track: q.track, rev: q.rev, laps: ty === 'knockout' ? 5 : ty === 'time' || ty === 'drift' ? 1 : q.laps, name: AO.TYPES[ty].name, field: ty === 'duel' ? 1 : 5, tier: ty === 'duel' ? [id] : near, skill: [.8, .9, 1][q.level], cops: ['race', 'duel', 'knockout'].includes(ty) ? q.cops : 0, goals, bounty: 20000, heat: 2, prize: 2000, quick: true }, { id, ...(save.owned[id] || { paint: AO.CARS[id].color, up: {} }) });
   }
   function startRace(ev, car) {

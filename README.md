@@ -21,6 +21,8 @@ A 3D arcade street racer for the browser, in the spirit of Need for Speed. Open 
 | Reset to road | R | Y |
 | Pause | Esc or P | Start |
 
+Driving help, on by default, slows the car for corners and guides the steering. Turn it off in Settings for full control.
+
 Touch screens get on-screen buttons and automatic throttle.
 
 ### Code

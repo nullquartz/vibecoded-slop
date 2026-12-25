@@ -4,7 +4,7 @@
   AO.TRACKS = {
     docks: {
       name: 'Harbor Nine', place: 'Night city, rain', hw: 9, wall: 11.5, seed: 9, lamps: 34,
-      pts: [[-300,-200,60],[-300,250,60],[-80,250,45],[-80,60,45],[120,60,45],[120,320,70],[420,320,80],[420,-40,50],[260,-120,60],[260,-330,60],[-60,-330,80],[-140,-200,60]],
+      pts: [[-300,-200,90],[-300,250,90],[-80,250,70],[-80,60,70],[120,60,70],[120,320,105],[420,320,120],[420,-40,75],[260,-120,90],[260,-330,90],[-60,-330,120],[-140,-200,90]],
       flat: true, wet: true,
       light: { hemi: [0x5a6ea8, 0x3a2a30, .8], sun: [0x9db4ff, 0.55], dir: [-0.4, 0.8, 0.3], fog: 0x1c1f30, dens: 0.0036 },
       sky: { top: 0x05060d, mid: 0x12162a, hor: 0x3a2c40, sun: 0xaabbdd, sunPow: 1800, stars: 0.35, cloud: 0.55, cloudCol: 0x2b2838, ground: 0x15131a, ridge: 0x0b0c14, ridgeH: 0.05, city: 1 },
@@ -12,7 +12,7 @@
     },
     coast: {
       name: 'Saltline Drive', place: 'Coast road, sunset', hw: 8, wall: 10, seed: 21, lamps: 60, sea: true,
-      pts: [[200,-600,120,12],[260,-350,150,10],[180,-120,120,14],[270,120,130,22],[200,380,120,30],[60,560,90,26],[-120,520,70,24],[-160,340,80,34],[-60,180,70,44],[-200,20,70,50],[-120,-180,90,42],[-240,-380,90,30],[-140,-600,90,18],[30,-690,110,12]],
+      pts: [[200,-600,180,12],[260,-350,225,10],[180,-120,180,14],[270,120,195,22],[200,380,180,30],[60,560,135,26],[-120,520,105,24],[-160,340,120,34],[-60,180,105,44],[-200,20,105,50],[-120,-180,135,42],[-240,-380,135,30],[-140,-600,135,18],[30,-690,165,12]],
       tunnels: [[0.665, 0.735]],
       coast: [[-1200,20],[-900,40],[-690,110],[-600,250],[-350,312],[-120,236],[120,322],[380,256],[560,130],[700,60],[1200,20]],
       light: { hemi: [0xb9c4ea, 0x8a6a50, .55], env: 1.35, sun: [0xffb877, 5.4], dir: [0.80, 0.27, 0.42], fog: 0xe9b892, dens: 0.0011 },
@@ -21,7 +21,7 @@
     },
     pass: {
       name: 'Blackpine Pass', place: 'Mountain road, autumn morning', hw: 7, wall: 8.8, seed: 5, lamps: 0,
-      pts: [[0,-250,80,20],[0,200,90,26],[110,380,70,36],[290,400,60,46],[340,270,45,54],[180,190,28,60],[200,90,28,64],[380,130,45,70],[480,10,60,74],[420,-160,50,70],[250,-130,35,62],[180,-20,30,57],[110,-130,35,50],[220,-270,50,42],[400,-330,60,36],[340,-480,70,30],[120,-500,90,24]],
+      pts: [[0,-250,120,20],[0,200,135,26],[110,380,105,36],[290,400,90,46],[340,270,70,54],[180,190,70,60],[200,90,70,64],[380,130,70,70],[480,10,90,74],[420,-160,75,70],[250,-130,70,62],[180,-20,70,57],[110,-130,70,50],[220,-270,75,42],[400,-330,90,36],[340,-480,105,30],[120,-500,135,24]],
       tunnels: [[0.905, 0.955]],
       light: { hemi: [0xb8cbe6, 0x6a5a40, .5], env: 1.25, sun: [0xffeccf, 5.6], dir: [-0.55, 0.62, -0.5], fog: 0xb9c6cf, dens: 0.0016 },
       sky: { photo: ['sky_pass', 214.2], haze: [.46, .50, .56], top: 0x4d7fb5, mid: 0x9dbdd4, hor: 0xe3dccb, sun: 0xfff0cf, sunPow: 1200, stars: 0, cloud: 0.75, cloudCol: 0xf4f1ea, ground: 0x5b5a4a, ridge: 0x7f94a6, ridgeH: 0.11, city: 0 },
@@ -29,7 +29,7 @@
     },
     mesa: {
       name: 'Red Mesa Speedway', place: 'Desert highway, afternoon', hw: 10, wall: 15, seed: 33, lamps: 0,
-      pts: [[-500,-300,200,14],[-560,100,200,18],[-400,420,180,24],[-60,480,150,30],[120,300,140,22],[380,360,150,16],[620,180,160,20],[560,-120,150,26],[300,-160,110,20],[200,-360,120,14],[-100,-440,160,12]],
+      pts: [[-500,-300,300,14],[-560,100,300,18],[-400,420,270,24],[-60,480,225,30],[120,300,210,22],[380,360,225,16],[620,180,240,20],[560,-120,225,26],[300,-160,165,20],[200,-360,180,14],[-100,-440,240,12]],
       jumps: [[0.20, 3.2, 60], [0.475, 3.0, 55], [0.90, 3.4, 60]],
       light: { hemi: [0xbcd4f2, 0xb8794a, .55], env: 1.25, sun: [0xffe8c8, 6.0], dir: [0.45, 0.47, -0.4], fog: 0xe6c39a, dens: 0.0008 },
       sky: { photo: ['sky_mesa', 215.9], haze: [.60, .53, .44], top: 0x2467ad, mid: 0x6fa9d4, hor: 0xf0d3aa, sun: 0xffffff, sunPow: 1500, stars: 0, cloud: 0.35, cloudCol: 0xffffff, ground: 0xb07a50, ridge: 0xb27352, ridgeH: 0.06, city: 0 },
@@ -55,11 +55,8 @@
     // Not for sale
     cop: { name: 'Interceptor', top: 78, acc: 14.5, grip: 1.12, drift: 1, mass: 1800, sound: [8, .8], color: '#15171b',
       shape: { L: 4.68, W: 1.95, H: 1.21, zf: 1.23, zr: -1.48, wr: 0.343, cop: 1 } },
-    sedan: { name: 'Coupe', top: 40, acc: 6, grip: 1, drift: 1, mass: 1400, sound: [4, .9], color: '#8c959c',
-      shape: { L: 4.64, W: 1.95, H: 1.22, zf: 1.28, zr: -1.34, wr: 0.327 } },
-    van: { name: 'Commuter', top: 36, acc: 5, grip: .9, drift: 1, mass: 1500, sound: [4, .8], color: '#e4e4de',
-      shape: { L: 4.32, W: 1.88, H: 1.31, zf: 1.35, zr: -1.29, wr: 0.327 } },
   };
+  AO.PLAYER_GRIP = 1.25; // extra cornering grip for the player's car only
   AO.CAR_ORDER = ['kestrel', 'mako', 'hammer', 'vesper', 'stiletto', 'monarch'];
   AO.PAINTS = ['#f2c200', '#ff6a00', '#c81e1e', '#8a1440', '#5b2a86', '#1467d8', '#0e8f9c', '#2f7d3a', '#d9dde0', '#6c737a', '#17191d', '#e8518d'];
   AO.NEONS = ['', '#ff2d2d', '#ffb300', '#27e0ff', '#3d5bff', '#c23dff', '#ffffff'];
@@ -75,7 +72,7 @@
   AO.CAREER = [
     { title: 'Harbor crew', boss: 'Juno', events: [
       { id: 'c1a', type: 'race', track: 'docks', laps: 2, name: 'First shift', field: 5, tier: ['kestrel'], skill: .8, prize: 7000 },
-      { id: 'c1b', type: 'time', track: 'coast', laps: 1, name: 'Beat the tide', goals: [66, 73, 85], prize: 6000 },
+      { id: 'c1b', type: 'time', track: 'coast', laps: 1, name: 'Beat the tide', goals: [58, 65, 76], prize: 6000 },
       { id: 'c1c', type: 'duel', track: 'docks', laps: 2, name: 'Juno', field: 1, tier: ['mako'], skill: .67, prize: 12000 } ] },
     { title: 'Coast road', boss: 'Brick', events: [
       { id: 'c2a', type: 'drift', track: 'pass', laps: 1, name: 'Loose leaves', goals: [7000, 3500, 1500], prize: 9000 },
@@ -84,14 +81,14 @@
       { id: 'c2d', type: 'duel', track: 'coast', laps: 2, name: 'Brick', field: 1, tier: ['hammer'], skill: .83, prize: 20000 } ] },
     { title: 'High ground', boss: 'Saint', events: [
       { id: 'c3a', type: 'knockout', track: 'mesa', laps: 5, name: 'Last one rolling', field: 5, tier: ['hammer', 'vesper', 'mako'], skill: .93, prize: 20000 },
-      { id: 'c3b', type: 'race', track: 'pass', laps: 2, name: 'Sirens in the pines', field: 5, tier: ['vesper', 'hammer', 'mako'], skill: .94, cops: 2, prize: 24000 },
+      { id: 'c3b', type: 'race', track: 'pass', laps: 2, name: 'Cold pines', field: 5, tier: ['vesper', 'hammer', 'mako'], skill: .94, prize: 24000 },
       { id: 'c3c', type: 'drift', track: 'docks', rev: 1, laps: 1, name: 'Wet work', goals: [10000, 6000, 3000], prize: 18000 },
       { id: 'c3d', type: 'duel', track: 'pass', laps: 2, name: 'Saint', field: 1, tier: ['vesper'], skill: .91, prize: 36000 } ] },
     { title: 'Top of the list', boss: 'Vex', events: [
       { id: 'c4a', type: 'pursuit', track: 'mesa', name: 'State line', bounty: 40000, heat: 3, prize: 38000 },
       { id: 'c4b', type: 'knockout', track: 'coast', rev: 1, laps: 5, name: 'Undertow', field: 5, tier: ['stiletto', 'vesper', 'hammer'], skill: .97, prize: 40000 },
-      { id: 'c4c', type: 'race', track: 'docks', rev: 1, laps: 3, name: 'Last shift', field: 5, tier: ['stiletto', 'vesper', 'stiletto'], skill: .94, cops: 3, prize: 48000 },
-      { id: 'c4d', type: 'duel', track: 'mesa', laps: 3, name: 'Vex', field: 1, tier: ['monarch'], skill: 1.0, cops: 2, prize: 90000 } ] },
+      { id: 'c4c', type: 'race', track: 'docks', rev: 1, laps: 3, name: 'Last shift', field: 5, tier: ['stiletto', 'vesper', 'stiletto'], skill: .94, prize: 48000 },
+      { id: 'c4d', type: 'duel', track: 'mesa', laps: 3, name: 'Vex', field: 1, tier: ['monarch'], skill: 1.0, prize: 90000 } ] },
   ];
   AO.TYPES = {
     race: { name: 'Circuit race', how: 'Finish in the top three.' },

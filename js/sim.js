@@ -27,7 +27,8 @@
         const k = Math.exp(-dt * (this.wreckDrag || .9)); this.vx *= k; this.vz *= k; this.yaw *= Math.exp(-dt * 1.1); this.h += this.yaw * dt; this.wreckT += dt;
       } else {
         // --- engine, brakes, nitro
-        this.boosting = I.nitro && this.nitro > 0 && I.thr > .1 && vf > 4;
+        if (this.nitro <= 0) this.dry = true; else if (!I.nitro || this.nitro > .15) this.dry = false; // an empty tank must refill a little, or it flickers
+        this.boosting = I.nitro && !this.dry && I.thr > .1 && vf > 4;
         if (this.boosting) this.nitro = Math.max(0, this.nitro - dt * .34); 
         const top = this.top * this.power * (this.boosting ? 1.17 : 1) * (this.spike > 0 ? .55 : 1) * (1 + this.draft * .05);
         let a = 0;
@@ -50,7 +51,7 @@
         let side = 9;
         if (this.drift) {
           this.driftT += dt;
-          side = (I.hand ? 1.2 : 2.1) / this.spec.drift * grip;
+          side = (I.hand ? 1.2 : 2.1) / this.spec.drift * grip * (this.slide || this.grip) / this.grip;
           // Letting go or countersteering swings the nose back without dragging the car across the road.
           const ease = C(1 - this.steer * Math.sign(this.slip || 1) * 2, 0, 2);
           side *= 1 - ease * .33;
@@ -146,11 +147,6 @@
       c.nitro = Math.min(c.nitroMax, c.nitro + dt * .035); if (c.in.nitro) c.in.nitro = c.nitro > .02 && T.lk[j] < .006; else c.in.nitro = c.nitro > .5 && T.lk[j] < .002 && Math.random() < dt * .7;
       unstick(c, dt);
     },
-    // Traffic rides on rails until something hits it.
-    traffic(c, dt) {
-      const T = c.T; let v = c.cruise; if (c.blocked) v *= .3; c.railV = U.damp(c.railV === undefined ? v : c.railV, v, 1.5, dt);
-      const s0 = c.s + c.dir * c.railV * dt, p = T.at(s0, c.lane), s1 = U.mod(s0, T.len); c.vx = Math.sin(c.h) * c.railV; c.vz = Math.cos(c.h) * c.railV; c.x = p.x; c.z = p.z; c.y = p.y; c.h = p.h + (c.dir < 0 ? Math.PI : 0); c.i = p.i; c.s = s1; c.lat = c.lane; c.slope = T.slope[p.i]; c.bank = T.bank[p.i]; c.dist += c.dir * c.railV * dt; c.spin += c.railV / c.spec.shape.wr * dt; c.along = c.dir * c.railV; c.wallHit = 0; c.accX = 0;
-    },
     cop(c, cars, player, dt, o) {
       c.ai = true;
       const T = c.T, gap = U.mod(player.s - c.s + T.len / 2, T.len) - T.len / 2, pv = player.along, v = c.speed; c.gap = gap;
@@ -163,9 +159,10 @@
       const far = Math.abs(gap); c.power = U.damp(c.power, (player.top * o.push) / c.top * (gap > 60 ? 1.08 : 1), 1, dt); c.in.nitro = false; if (gap > -30 && far > 6) unstick(c, dt);
     },
   };
-  // Steering help: feeds in part of the corner, and straightens the car when the wheel is released.
+  // Driving help: slows for corners, feeds in part of the steering, and straightens the car when the wheel is released.
   AO.assist = c => {
     const T = c.T, I = c.in, v = c.speed; if (v < 8 || c.vf < 5 || c.wreck) return;
+    if (!c.drift && !I.hand && c.air <= 0) { const over = v - cornerSpeed(c, .8); if (over > 0) { I.thr *= C(1 - over / 3, 0, 1); I.brk = Math.max(I.brk, C(over / 7, 0, .9)); } }
     const lim = c.grip * (19 + v * .16) / v, j = (c.i + Math.round((3 + v * .22) / T.ds)) % T.N, want = C(T.k[j] * v / lim, -.8, .8), mv = Math.atan2(c.vx, c.vz);
     const off = C(U.wrapAngle(Math.atan2(T.tx[c.i], T.tz[c.i]) - mv), -.5, .5), free = 1 - Math.abs(I.steer), with_ = I.steer * want >= 0;
     if (c.drift) { if (free > .8) I.steer = C(-c.slip * .8 + off * 1.2, -.6, .6); return; }

@@ -2,8 +2,8 @@
 {
   const U = AO.U, cache = {};
   // Which body each car uses, and how it is scaled (length, height, width).
-  const BODY = { kestrel: 'spirit', mako: 'z35', hammer: 'conejo', vesper: 'boxer', stiletto: 'cavallo', monarch: 'kongei', cop: 'conejo', sedan: 'nsx', van: 'z35' };
-  const RIM = { spirit: [5, 0xb4b7bb, 1], z35: [6, 0x8d9196, 0], conejo: [5, 0xc3c6ca, 1], boxer: [5, 0xc9ccd0, 1], cavallo: [5, 0xbfc2c6, 0], kongei: [7, 0x3a3c41, 0], nsx: [6, 0x9a9da1, 0] };
+  const BODY = { kestrel: 'spirit', mako: 'z35', hammer: 'conejo', vesper: 'boxer', stiletto: 'cavallo', monarch: 'kongei', cop: 'conejo' };
+  const RIM = { spirit: [5, 0xb4b7bb, 1], z35: [6, 0x8d9196, 0], conejo: [5, 0xc3c6ca, 1], boxer: [5, 0xc9ccd0, 1], cavallo: [5, 0xbfc2c6, 0], kongei: [7, 0x3a3c41, 0] };
 
   const bytes = s => { const b = atob(s), a = new Uint8Array(b.length); for (let i = 0; i < b.length; i++) a[i] = b.charCodeAt(i); return a.buffer; };
   function unpack(d) {
@@ -52,7 +52,7 @@
     const [n, tone, solid] = RIM[key]; [m.geo.wf, m.geo.cf] = wheelGeo(m.wf[0], m.wf[1], n, tone, solid);[m.geo.wr, m.geo.cr] = wheelGeo(m.wr[0], m.wr[1], n, tone, solid);
     // Roof height at the middle of the car, for the police light bar.
     const p = m.geo.body.attributes.position; let roof = 0; for (let i = 0; i < p.count; i++) if (Math.abs(p.getZ(i) + .3) < .4) roof = Math.max(roof, p.getY(i));
-    m.built = { m, geo: m.geo, exhaust: [{ spirit: .09, z35: .47, conejo: .52, boxer: .09, cavallo: .62, kongei: .12, nsx: .6 }[key], { spirit: .36, z35: .24, conejo: .3, boxer: .23, cavallo: .34, kongei: .28, nsx: .34 }[key], p.array.reduce((a, v, i) => i % 3 === 2 && v < a ? v : a, 0) - .02], roofY: roof };
+    m.built = { m, geo: m.geo, exhaust: [{ spirit: .09, z35: .47, conejo: .52, boxer: .09, cavallo: .62, kongei: .12 }[key], { spirit: .36, z35: .24, conejo: .3, boxer: .23, cavallo: .34, kongei: .28 }[key], p.array.reduce((a, v, i) => i % 3 === 2 && v < a ? v : a, 0) - .02], roofY: roof };
     return cache[id] = { ...m.built, s };
   }
 

@@ -9,10 +9,10 @@
       const T = this.T = AO.buildTrack(def, ev.rev); this.W = AO.buildWorld(T, ev.track, G.renderer, q); this.scene = this.W.scene;
       this.cam = new THREE.PerspectiveCamera(62, 1, .25, 3200); this.camS = { x: 0, z: 0, i: 0, h: null, fov: 62, shake: 0 };
       this.smoke = new AO.Particles(this.scene, 420, false); this.sparks = new AO.Particles(this.scene, 320, true); this.skids = new AO.Skids(this.scene); if (def.wet) this.rain = new AO.Rain(this.scene);
-      this.all = []; this.vis = new Map(); this.racers = []; this.cops = []; this.traffic = []; this.t = 0; this.time = 0; this.phase = 'intro'; this.phaseT = 0; this.laps = ev.laps || 0; this.score = 0; this.chain = 0; this.mult = 1; this.chainT = 0; this.bounty = 0; this.evade = 0; this.bust = 0; this.earned = 0; this.near = new Set(); this.hitCount = 0; this.slow = 1; this.flash = [0, 0, 0, 0]; this.stats = { top: 0, drift: 0, air: 0, takedowns: 0, near: 0 };
+      this.all = []; this.vis = new Map(); this.racers = []; this.cops = []; this.t = 0; this.time = 0; this.phase = 'intro'; this.phaseT = 0; this.laps = ev.laps || 0; this.score = 0; this.chain = 0; this.mult = 1; this.chainT = 0; this.bounty = 0; this.evade = 0; this.bust = 0; this.earned = 0; this.hitCount = 0; this.slow = 1; this.flash = [0, 0, 0, 0]; this.stats = { top: 0, drift: 0, air: 0, takedowns: 0 };
       this.dust = { docks: [.35, .35, .38], coast: [.62, .52, .38], pass: [.45, .38, .25], mesa: [.78, .55, .36] }[ev.track];
 
-      const P = this.P = this.addCar(garageCar.id, garageCar.up, { color: garageCar.paint, stripe: garageCar.stripe, neon: garageCar.neon, fancy: q > 0 }); P.player = true; P.label = 'You';
+      const P = this.P = this.addCar(garageCar.id, garageCar.up, { color: garageCar.paint, stripe: garageCar.stripe, neon: garageCar.neon, fancy: q > 0 }); P.player = true; P.label = 'You'; P.slide = P.grip; P.grip *= AO.PLAYER_GRIP;
       const rnd = U.rng(ev.id ? ev.id.charCodeAt(1) * 7 + ev.id.charCodeAt(2) : Date.now() & 65535); this.rnd = rnd;
       if (['race', 'duel', 'knockout'].includes(ev.type)) {
         const names = AO.RIVALS.filter(n => n !== ev.name && !(ev.id && AO.CAREER.some(c => c.boss === n))).sort(() => rnd() - .5);
@@ -24,8 +24,6 @@
         const d = ev.type === 'duel' ? 12 : 12 + this.racers.length * 8; P.place(-d, ev.type === 'duel' || this.racers.length % 2 ? T.hw * .3 : -T.hw * .3); P.dist = -d;
       } else { P.place(-90, T.hw * .28); P.dist = -90; }
       this.racers.push(P); this.alive = [...this.racers];
-      const tr = ev.traffic === undefined ? { race: 7, duel: 6, knockout: 6, time: 4, drift: 0, pursuit: 11 }[ev.type] : ev.traffic;
-      for (let i = 0; i < tr; i++) { const c = this.addCar(rnd() < .3 ? 'van' : 'sedan', {}, { color: ['#8c959c', '#e4e4de', '#2c3440', '#7a2f2a', '#b99c62', '#40584f'][rnd() * 6 | 0] }); this.traffic.push(c); this.setTraffic(c, 160 + (T.len - 320) * (i + rnd() * .6) / tr); }
       this.coolCop = ev.type === 'pursuit' ? 5 : 18; this.block = 26; this.heat = ev.heat || 1;
       this.elim = 1; this.finished = []; this.touring = 0;
       this.post = AO.makePost(G.renderer, this.scene, this.cam, def.grade, q); if (def.wet && q > 1) { this.mirror = AO.makeMirror(G.renderer, this.W, 640, 360); this.hide = [this.W.ground, this.rain.m, this.smoke.p, this.skids.m]; }
@@ -34,7 +32,6 @@
     }
     addCar(id, up, look) { const c = new AO.Car(id, this.T, up), v = AO.makeCar(id, { ...look, night: this.T.def.night }); this.scene.add(v.root); this.vis.set(c, v); this.all.push(c); return c; }
     dropCar(c) { c.gone = true; const v = this.vis.get(c); if (v) this.scene.remove(v.root); this.vis.delete(c); this.all = this.all.filter(q => q !== c); }
-    setTraffic(c, s) { c.dir = this.rnd() < .5 ? 1 : -1; c.lane = c.dir * this.T.hw * (this.T.hw > 7.5 && this.rnd() < .5 ? .74 : .3); c.cruise = 15 + this.rnd() * 8; c.railV = c.cruise; c.wreck = false; c.kin = true; c.wreckT = 0; c.place(s, c.lane, c.cruise, c.dir < 0); }
     resize() { const c = this.cam; c.aspect = innerWidth / innerHeight; c.updateProjectionMatrix(); this.post.resize(); }
 
     // --- simulation -----------------------------------------------------------
@@ -62,10 +59,9 @@
       } else { AO.drive.racer(P, this.all, null, dt); P.skill = this.auto ? .97 : .7; if (!this.auto) P.in.nitro = false; if (this.phase === 'over' && (this.busted || this.out)) P.in = { thr: 0, brk: 1, steer: 0, hand: true, nitro: false }; }
       for (const c of this.racers) if (c !== P && !c.gone) AO.drive.racer(c, this.all, run ? P : null, dt);
       const escape = this.escape; for (const c of this.cops) if (!c.dead && !c.parked) AO.drive.cop(c, this.all, P, dt, { push: escape ? .9 : 1.03 + this.heat * .01 });
-      for (const c of this.traffic) if (c.kin) { c.blocked = this.all.some(q => { if (q === c || (q.kin && q.dir !== c.dir)) return false; const d = rel(T, q.s, c.s) * c.dir; return d > 0 && d < 16 && Math.abs(q.lat - c.lane) < 2 && q.along * c.dir < c.railV; }); AO.drive.traffic(c, dt); }
-      for (const c of this.all) if (!c.kin) c.step(dt);
+      for (const c of this.all) c.step(dt);
       // contacts
-      const L = this.all; for (let i = 0; i < L.length; i++) for (let j = i + 1; j < L.length; j++) { const a = L[i], b = L[j]; if (a.kin && b.kin) continue; const hit = AO.collide(a, b); if (hit > .3) this.contact(a, b, hit); }
+      const L = this.all; for (let i = 0; i < L.length; i++) for (let j = i + 1; j < L.length; j++) { const a = L[i], b = L[j]; const hit = AO.collide(a, b); if (hit > .3) this.contact(a, b, hit); }
       // slipstream
       P.draft = 0; for (const c of this.all) if (c !== P) { const d = rel(T, c.s, P.s); if (d > 5 && d < 28 && Math.abs(c.lat - P.lat) < 1.5 && P.speed > 32 && c.along > 25) P.draft = 1; }
       P.nitro = Math.min(P.nitroMax, P.nitro + dt * (.016 + (P.drift ? Math.abs(P.slip) * .28 : 0) + P.draft * .05 + (P.air > 0 ? .1 : 0)));
@@ -75,7 +71,6 @@
     }
     contact(a, b, hit) {
       const P = this.P, mine = a === P || b === P, o = a === P ? b : a;
-      for (const c of [a, b]) if (c.kin && hit > 1.2) { c.kin = false; c.wreck = true; c.wreckT = 0; c.yaw += (this.rnd() - .5) * hit * .12; }
       if (hit > 2) for (let i = 0; i < Math.min(26, hit * 2); i++) this.spark(AO.collide.x, P.y + .5, AO.collide.z, hit);
       if (mine) {
         const p = C(hit / 22, 0, 1); if (hit > 1.5) { snd().crash(p); this.camS.shake = Math.max(this.camS.shake, p * 1.3); } if (hit > 6) this.dropChain();
@@ -92,10 +87,6 @@
     // --- event rules ------------------------------------------------------------
     rules(dt) {
       const ev = this.ev, P = this.P, T = this.T, lapOf = c => Math.floor(c.dist / T.len); this.stats.top = Math.max(this.stats.top, P.speed);
-      // near misses with traffic
-      for (const c of this.traffic) { const d = Math.abs(rel(T, c.s, P.s)), closing = Math.abs(P.along - c.along); if (d < 3 && !this.near.has(c) && c.kin) { const gap = Math.abs(c.lat - P.lat) - (c.W + P.W) / 2; if (gap > 0 && gap < 1.5 && closing > 14) { this.near.add(c); this.stats.near++; P.nitro = Math.min(P.nitroMax, P.nitro + .12); snd().near(); HUD().toast('Near miss'); this.earned += 60; if (ev.type === 'pursuit') this.bounty += 250; } } else if (d > 25) this.near.delete(c); }
-      // recycle wrecked or stranded traffic ahead of the player
-      for (const c of this.traffic) if (!c.kin && c.wreckT > 5) { const d = rel(T, c.s, P.s); if (d < -40 || d > 260 || c.wreckT > 14) { let s = P.s + 420 + this.rnd() * 500; if (!this.racers.some(r => Math.abs(rel(T, r.s, s)) < 40)) this.setTraffic(c, U.mod(s, T.len)); } }
       // wrong way
       if (P.along < -6 && ev.type !== 'pursuit') { this.wrong = (this.wrong || 0) + dt; if (this.wrong > 1.2) { HUD().big('Wrong way', 'Press R to reset'); this.wrong = -1.5; } } else this.wrong = 0;
       if (P.drift && P.speed > 10) this.stats.drift += Math.abs(P.slip) * P.speed * dt * 3;
@@ -150,7 +141,7 @@
     effects(dt) {
       const P = this.P;
       for (const c of this.all) {
-        if (c.kin || c.parked) continue; const v = c.speed, near = c === P || Math.hypot(c.x - P.x, c.z - P.z) < 120; if (!near) continue; const s = c.spec.shape, fx = Math.sin(c.h), fz = Math.cos(c.h), gr = c.air <= 0;
+        if (c.parked) continue; const v = c.speed, near = c === P || Math.hypot(c.x - P.x, c.z - P.z) < 120; if (!near) continue; const s = c.spec.shape, fx = Math.sin(c.h), fz = Math.cos(c.h), gr = c.air <= 0;
         const sl = gr && v > 7 ? C((Math.abs(c.slip) - .1) * 2.6, 0, 1) + (c.in.hand ? .4 : 0) + (c.in.brk > .85 && v > 16 && c === P ? .25 : 0) : 0;
         const off = Math.abs(c.lat) > this.T.hw + .3 && v > 8 && gr;
         if (sl > .12 && Math.random() < dt * 60 * sl) this.puff(c, .16 + sl * .2); if (off && Math.random() < dt * 40) this.puff(c, .3, 1.1, this.dust); if (c.dead && Math.random() < dt * 14) this.puff(c, .5, 1.2, [.09, .09, .1]);
@@ -166,7 +157,7 @@
       r.position.set(c.x, c.y, c.z); r.rotation.order = 'YXZ'; const pt = c.air > 0 ? C(-c.vy * .012, -.15, .15) : -Math.atan(c.slope) * rl; c.vp = dt ? U.damp(c.vp || 0, pt, 12, dt) : pt; r.rotation.set(c.vp, c.h, -Math.atan(c.bank) * rl); 
       const bump = Math.abs(c.lat) > this.T.hw + .3 ? Math.sin(this.t * 47 + c.x) * .012 * C(c.speed / 15, 0, 1) : 0; v.body.rotation.set(c.pitch + bump, 0, c.roll + bump); v.body.position.y = c.air > 0 ? .06 : 0;
       const st = C(c.steer * (c.drift ? .25 : .42 / (1 + c.speed * .02)) - (c.drift ? c.slip * .85 : 0), -.6, .6); v.wheels[0].steer.rotation.y = v.wheels[1].steer.rotation.y = st; for (const w of v.wheels) w.spin.rotation.x = c.spin % 6.28319;
-      const br = (c.in.brk > .1 || c.in.hand) && !c.kin && !c.dead; v.tail.emissiveIntensity = br ? 5 : n > .3 ? 1.6 : .5; v.tailGlow.material.opacity = (br ? .5 : .16) * (n > .8 ? 1 : n > .3 ? .3 : .06);
+      const br = (c.in.brk > .1 || c.in.hand) && !c.dead; v.tail.emissiveIntensity = br ? 5 : n > .3 ? 1.6 : .5; v.tailGlow.material.opacity = (br ? .5 : .16) * (n > .8 ? 1 : n > .3 ? .3 : .06);
       const f = c.boosting; for (const q of v.flames) { q.visible = f; if (f) q.scale.set(1, 1, .75 + Math.random() * .7); }
       if (v.shadow) v.shadow.visible = c.air <= 0; if (v.bar) { const on = !c.dead, k = Math.floor(this.t * 7 + c.mass) % 2; v.bar[0].material = on && k ? v.M.red : v.M.off; v.bar[1].material = on && !k ? v.M.blue : v.M.off; }
     }
@@ -196,7 +187,7 @@
       if (ty === 'time') { const t = this.t0 === undefined ? 0 : this.time - this.t0, g = [...ev.goals].reverse().filter(x => t <= x).pop(), nm = ['Gold', 'Silver', 'Bronze'][ev.goals.indexOf(g)]; H.text('goal', `${U.time(t)}<small>${g ? nm + ' ' + U.time(g) : 'Out of medal time'}</small>`); H.text('lap', `<b>${Math.round(C(P.dist / (T.len * this.laps), 0, 1) * 100)}%</b>of the run`); }
       if (ty === 'drift') { const g = [...ev.goals].reverse().find(x => this.score < x); H.text('goal', `${this.score.toLocaleString('en-US')}<small>${this.chain > 40 ? '+' + Math.round(this.chain).toLocaleString('en-US') + ' × ' + this.mult : g ? 'Next medal ' + g.toLocaleString('en-US') : 'Gold secured'}</small>`); H.text('lap', `<b>${Math.round(C(P.dist / (T.len * this.laps), 0, 1) * 100)}%</b>of the run`); }
       const m = []; if (ty === 'pursuit') { H.text('goal', `${U.money(this.bounty)}<small>${this.escape ? 'Lose the police' : 'Bounty target ' + U.money(ev.bounty)}</small>`); H.text('lap', `<b>Heat ${this.heat}</b>${U.time(this.time)}`); if (this.escape) m.push(['Getting away', Math.max(.02, this.evade), '#39a7ff']); } if (ty === 'drift' && this.chainT > 0 && this.chain > 40) m.push(['', this.chainT / 1.1, '#f2c200']); m.push(['Busted', this.bust, '#e5342a']); if (P.draft && this.phase === 'run') m.push(['Slipstream', 1, '#f3f1ea']); H.meters(m);
-      H.tach(P); H.map(T, P, [...this.traffic.map(c => [c.x, c.z, '#8b8d90', 8]), ...this.racers.filter(c => c !== P).map(c => [c.x, c.z, '#ff8a1f', 13]), ...this.cops.filter(c => !c.dead).map((c, i) => [c.x, c.z, (this.t * 5 + i | 0) % 2 ? '#ff3a2e' : '#3f8cff', 13])]);
+      H.tach(P); H.map(T, P, [...this.racers.filter(c => c !== P).map(c => [c.x, c.z, '#ff8a1f', 13]), ...this.cops.filter(c => !c.dead).map((c, i) => [c.x, c.z, (this.t * 5 + i | 0) % 2 ? '#ff3a2e' : '#3f8cff', 13])]);
     }
     render() { if (this.live) { const r = this.W.reflect; if (r) r.on.value = 0; this.live.render(this.P); if (r) r.on.value = this.mirror ? 1 : 0; } if (this.mirror) this.mirror.render(this.cam, this.hide); this.post.render(); }
     dispose() { this.post.dispose(); if (this.live) this.live.dispose(); if (this.mirror) this.mirror.dispose(); this.W.dispose(); snd().quiet(); }
