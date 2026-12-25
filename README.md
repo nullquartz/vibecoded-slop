@@ -2,6 +2,8 @@
 
 ## Apex Outlaws
 
+**[Play Apex Outlaws](https://claude.ai/artifact/AEHkhC8F5Zcq63iRNatUVq)**
+
 A 3D arcade street racer for the browser, in the spirit of Need for Speed. Open `index.html` in a desktop browser with WebGL 2. There is no build step and no server.
 
 - **Career:** 15 events over four chapters, each ending in a duel with a named rival.
